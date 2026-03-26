@@ -1,0 +1,8 @@
+\.git
+\.gitignore
+Brewfile
+Brewfile\.lock\.json
+Makefile
+README\.md
+LICENSE
+\.stow-local-ignore

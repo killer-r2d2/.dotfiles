@@ -1,0 +1,5 @@
+[user]
+	name = Roger Killer
+	email = killerroger4@gmail.com
+[pull]
+	rebase = true
