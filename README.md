@@ -28,7 +28,7 @@ brew install stow make
 ### 2. Clone and install
 
 ```bash
-git clone https://github.com/DEIN-USER/.dotfiles.git ~/.dotfiles
+git clone https://github.com/killer-r2d2/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 make install
 ```
