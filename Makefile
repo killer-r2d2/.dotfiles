@@ -1,4 +1,4 @@
-.PHONY: install link unlink brew node python all
+.PHONY: install link unlink brew node python claude all
 
 all: brew link node python
 	@echo "Done! Restart your terminal."
@@ -32,6 +32,12 @@ omz:
 	@[ -d "$(HOME)/.oh-my-zsh" ] || sh -c "$$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 	@[ -d "$(HOME)/.oh-my-zsh/custom/themes/powerlevel10k" ] || git clone --depth=1 https://github.com/romkatv/powerlevel10k.git $(HOME)/.oh-my-zsh/custom/themes/powerlevel10k
 
+# Symlink Claude Code config
+claude:
+	ln -sf $(HOME)/.dotfiles/.claude/CLAUDE.md $(HOME)/.claude/CLAUDE.md
+	ln -sf $(HOME)/.dotfiles/.claude/settings.json $(HOME)/.claude/settings.json
+	ln -sf $(HOME)/.dotfiles/.claude/settings.local.json $(HOME)/.claude/settings.local.json
+
 # Full setup on a fresh Mac
-install: omz brew link node python
+install: omz brew link node python claude
 	@echo "Setup complete! Restart your terminal."
