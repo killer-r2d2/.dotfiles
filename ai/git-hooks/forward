@@ -1,0 +1,21 @@
+#!/bin/sh
+# Forward the original arguments, streams and exit status to the repository's hook.
+set -eu
+name=$1
+shift
+# During git init the first reference transaction precedes HEAD creation.
+if [ "$name" = reference-transaction ] && [ -n "${GIT_DIR-}" ] &&
+   [ ! -e "$GIT_DIR/HEAD" ] && [ ! -e "$GIT_DIR/commondir" ]; then
+    common=${GIT_COMMON_DIR:-$GIT_DIR}
+else
+    common=$(/usr/bin/git rev-parse --git-common-dir)
+fi
+local_hook="$common/hooks/$name"
+if [ -f "$local_hook" ] && [ -x "$local_hook" ]; then
+    if [ "$local_hook" -ef "${0%/*}/$name" ]; then
+        echo "Recursive Git hook: $name" >&2
+        exit 1
+    fi
+    exec "$local_hook" "$@"
+fi
+exit 0
