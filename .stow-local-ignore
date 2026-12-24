@@ -6,3 +6,4 @@ Makefile
 README\.md
 LICENSE
 \.stow-local-ignore
+^/ai$

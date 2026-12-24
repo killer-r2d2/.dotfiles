@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+dir=${0%/*}
+"$dir/forward" commit-msg "$@"
+exec "$dir/../workflow.py" commit-msg -- "$1"
